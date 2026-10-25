@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
@@ -8,8 +8,8 @@
     <link rel="icon" href="/images/favicon.ico">
 
     <style>
-        body {
-            height: 100dvh !important;
+        #mobile-menu-btn {
+            display: none;
         }
 
         @media (max-width: 700px) {
@@ -18,18 +18,19 @@
             }
 
             nav + div {
-                position: relative !important;
+                position: relative;
             }
 
             #chat-list {
                 display: none !important;
+                overflow-y: auto !important;
                 position: absolute !important;
-                left: 0 !important;
-                top: 0 !important;
-                bottom: 0 !important;
+                left: 0;
+                top: 0;
+                bottom: 0;
                 width: 280px !important;
-                z-index: 100 !important;
-                box-shadow: 5px 0 20px rgba(0,0,0,0.5);
+                z-index: 100;
+                box-shadow: 5px 0 20px rgba(0, 0, 0, 0.5);
             }
 
             #chat-list.mobile-open {
@@ -43,6 +44,26 @@
 
             #mobile-menu-btn {
                 display: flex !important;
+                width: 40px !important;
+                height: 40px !important;
+                flex-shrink: 0 !important;
+                border: none !important;
+                border-radius: 8px !important;
+                background: #2a3942 !important;
+                color: #00a884 !important;
+                font-size: 22px !important;
+                align-items: center !important;
+                justify-content: center !important;
+                cursor: pointer !important;
+                padding: 0 !important;
+            }
+
+            #mobile-search-btn {
+                display: flex !important;
+            }
+
+            #mobile-search-row.mobile-search-open {
+                display: block !important;
             }
 
             #chat-window {
@@ -57,7 +78,6 @@
 
             #message-composer > div:first-child {
                 gap: 4px !important;
-                flex-shrink: 0 !important;
             }
 
             #message-composer > div:first-child button {
@@ -68,42 +88,16 @@
 
             #message-input {
                 min-width: 0 !important;
-                width: 100% !important;
                 height: 40px !important;
-                padding: 8px 10px !important;
+                padding: 9px 10px !important;
             }
 
             #send-btn {
                 width: 40px !important;
                 height: 40px !important;
             }
-
-            #chat-window > div:not([style*="position:absolute"]) {
-                max-width: 80%;
-            }
         }
     </style>
-
-    <style>
-        @media (max-width: 700px) {
-            .mobile-search-cell {
-                display:table-cell !important;
-                width:1% !important;
-                white-space:nowrap !important;
-            }
-
-            #mobile-index-search-btn {
-                display:inline-flex !important;
-                align-items:center !important;
-                justify-content:center !important;
-            }
-
-            #mobile-index-search-row.mobile-search-open {
-                display:block !important;
-            }
-        }
-    </style>
-
 </head>
 
 <body style="
@@ -114,6 +108,7 @@
     display:flex;
     flex-direction:column;
     height:100vh;
+    height:100dvh;
     overflow:hidden;
     font-family:Arial,sans-serif;
 ">
@@ -124,213 +119,77 @@
     border-bottom:1px solid rgba(255,255,255,0.12);
     flex-shrink:0;
 ">
-
     <table width="100%" cellpadding="0" cellspacing="0">
         <tr>
-
-
             <td align="left">
-
-                <a th:href="@{/}"
-                   style="
-                       font-size:26px;
-                       font-weight:700;
-                       color:white;
-                       text-decoration:none;
-                   ">
+                <a th:href="@{/}" style="
+                    font-size:26px;
+                    font-weight:700;
+                    color:white;
+                    text-decoration:none;
+                ">
                     Ne<span style="color:#22c55e;">xor</span>
                 </a>
-
             </td>
 
-
             <td align="right">
-
                 <span th:if="${currentUser != null and currentUser.role == 'ROLE_USER'}"
                       style="display:inline-block;">
 
-                    <a th:href="@{/add}"
-                       style="
-       width: 40px;
-       height: 40px;
-       border-radius: 8px;
-       background: #2a3942;
-       color: #00a884;
-       font-weight: bold;
-       cursor: pointer;
-       margin-top: auto;
-
-       display: inline-flex;
-       align-items: center;
-       justify-content: center;
-
-       text-decoration: none;
-       box-sizing: border-box;
-       flex-shrink: 0;
-   ">
-    ➕
-</a>
+                    <a th:href="@{/}" title="Chats" style="
+                        width:40px;height:40px;border-radius:8px;
+                        background:#2a3942;color:#00a884;font-weight:bold;
+                        display:inline-flex;align-items:center;justify-content:center;
+                        text-decoration:none;box-sizing:border-box;
+                    ">💬</a>
 
                     &#8202;
 
-                    <a th:href="@{/}"
-                       style="
-       width: 40px;
-       height: 40px;
-       border-radius: 8px;
-       background: #2a3942;
-       color: #00a884;
-       font-weight: bold;
-       cursor: pointer;
-       margin-top: auto;
-
-       display: inline-flex;
-       align-items: center;
-       justify-content: center;
-
-       text-decoration: none;
-       box-sizing: border-box;
-       flex-shrink: 0;
-   ">
-    💬
-</a>
+                    <a th:href="@{/settings}" title="Settings" style="
+                        width:40px;height:40px;border-radius:8px;
+                        background:#2a3942;color:#00a884;font-weight:bold;
+                        display:inline-flex;align-items:center;justify-content:center;
+                        text-decoration:none;box-sizing:border-box;
+                    ">⚙️</a>
 
                     &#8202;
 
-                    <a th:href="@{/settings}"
-                       style="
-       width: 40px;
-       height: 40px;
-       border-radius: 8px;
-       background: #2a3942;
-       color: #00a884;
-       font-weight: bold;
-       cursor: pointer;
-       margin-top: auto;
-
-       display: inline-flex;
-       align-items: center;
-       justify-content: center;
-
-       text-decoration: none;
-       box-sizing: border-box;
-       flex-shrink: 0;
-   ">
-    ⚙️
-</a>
-
-                    &#8202;
-
-                    <span style="
-                        color:#52636d;
-                        position:relative;
-                        top:-2px;
-                    ">
-                        |
-                    </span>
+                    <span style="color:#52636d;">|</span>
 
                     &#8202;
 
                     <a th:href="@{/users/{id}/profile(id=${currentUser.id})}"
-                       style="
-       width: 40px;
-       height: 40px;
-       border-radius: 8px;
-       background: #2a3942;
-       color: #00a884;
-       font-weight: bold;
-       cursor: pointer;
-       margin-top: auto;
-
-       display: inline-flex;
-       align-items: center;
-       justify-content: center;
-
-       text-decoration: none;
-       box-sizing: border-box;
-       flex-shrink: 0;
-   ">
-    👤
-</a>
-
+                       title="Profile" style="
+                        width:40px;height:40px;border-radius:8px;
+                        background:#2a3942;color:#00a884;font-weight:bold;
+                        display:inline-flex;align-items:center;justify-content:center;
+                        text-decoration:none;box-sizing:border-box;
+                    ">👤</a>
                 </span>
-
             </td>
-
 
             <td align="right">
-
-                <span th:if="${currentAdmin != null}"
-                      style="display:inline-block;">
-
-                    <form th:action="@{/logout}"
-                          method="post"
-                          style="
-                              margin:0;
-                              padding:0;
-                          ">
-
-                        <button type="submit"
-                                style="
-                                    background:#e53935;
-                                    color:white;
-                                    border:none;
-                                    height:32px;
-                                    padding:0 28px;
-                                    border-radius:6px;
-                                    font-weight:600;
-                                    cursor:pointer;
-                                    font-size:15px;
-                                ">
-                            Logout
-                        </button>
-
+                <span th:if="${currentAdmin != null}">
+                    <form th:action="@{/logout}" method="post" style="margin:0;padding:0;">
+                        <button type="submit" style="
+                            background:#e53935;color:white;border:none;height:32px;
+                            padding:0 28px;border-radius:6px;font-weight:600;
+                            cursor:pointer;font-size:15px;
+                        ">Logout</button>
                     </form>
-
                 </span>
-
             </td>
-
         </tr>
-    </table>
-
-    <td align="right" class="mobile-search-cell">
-        <button id="mobile-index-search-btn"
-                type="button"
-                onclick="toggleIndexSearch()"
-                aria-label="Search"
-                style="
-                            display:none;
-                            width:40px;
-                            height:40px;
-                            border:none;
-                            border-radius:8px;
-                            background:#2a3942;
-                            color:#00a884;
-                            font-size:19px;
-                            cursor:pointer;
-                            align-items:center;
-                            justify-content:center;
-                            padding:0;
-                        ">
-            🔍
-        </button>
-    </td>
-
-    </tr>
     </table>
 </nav>
 
-
 <div style="
     flex:1;
-    display:flex;
     min-height:0;
+    display:flex;
     overflow:hidden;
     position:relative;
 ">
-
-
 
     <div id="chat-list" style="
         width:320px;
@@ -339,41 +198,40 @@
         flex-direction:column;
         border-right:1px solid #222e35;
         flex-shrink:0;
+        overflow-y:auto;
     ">
+
         <div style="
-    background:#202c33;
-    border-bottom:1px solid #222e35;
-    padding:12px 10px;
-    box-sizing:border-box;
-">
-
+            background:#202c33;
+            border-bottom:1px solid #222e35;
+            padding:12px 10px;
+            box-sizing:border-box;
+        ">
             <form th:action="@{/users/search}" method="post" style="
-        display:flex;
-        align-items:center;
-        gap:8px;
-        margin:0;
-        padding:0;
-    ">
-
+                display:flex;
+                align-items:center;
+                gap:8px;
+                margin:0;
+                padding:0;
+            ">
                 <input type="text"
                        name="searchTerm"
                        placeholder="Search"
                        style="
-                   flex:1;
-                   min-width:0;
-                   height:40px;
-                   box-sizing:border-box;
-                   background:#2a3942;
-                   border:1px solid #3b4a54;
-                   border-radius:8px;
-                   padding:0 13px;
-                   color:#e9edef;
-                   font-size:0.9rem;
-                   outline:none;
-               ">
+                           flex:1;
+                           min-width:0;
+                           height:40px;
+                           box-sizing:border-box;
+                           background:#2a3942;
+                           border:1px solid #3b4a54;
+                           border-radius:8px;
+                           padding:0 13px;
+                           color:#e9edef;
+                           font-size:0.9rem;
+                           outline:none;
+                       ">
 
-                <button type="submit"
-                        style="
+                <button type="submit" style="
                     width:40px;
                     height:40px;
                     flex-shrink:0;
@@ -387,114 +245,135 @@
                     display:flex;
                     align-items:center;
                     justify-content:center;
-                ">
-                    🔍
-                </button>
-
+                ">🔍</button>
             </form>
+        </div>
 
+        <div th:if="${#lists.isEmpty(chats)}"
+             style="padding:20px;color:#8696a0;text-align:center;">
+            No chats yet
         </div>
 
         <a th:each="c : ${chats}"
            th:href="@{/chats/{id}(id=${c.id})}"
-
            style="
-       display:flex;
-       padding:12px 15px;
-       gap:12px;
-       cursor:pointer;
-       align-items:center;
-       border-bottom:1px solid #222e35;
-       background:#2a3942;
-       text-decoration:none;
-       color:white;
-   ">
+               display:flex;
+               padding:12px 15px;
+               gap:12px;
+               cursor:pointer;
+               align-items:center;
+               border-bottom:1px solid #222e35;
+               background:#2a3942;
+               text-decoration:none;
+               color:white;
+           ">
 
             <div style="
-        width:45px;
-        height:45px;
-        border-radius:50%;
-        background:#00a884;
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        font-weight:bold;
-        color:#111b21;
-        flex-shrink:0;
-    ">
-
-                <span th:text="${c.name.charAt(0)}"></span>
-
-            </div>
-
-
-            <div style="
-        flex:1;
-        min-width:0;
-    ">
-
-                <div style="
-            display:flex;
-            justify-content:space-between;
-            margin-bottom:4px;
-        ">
-
-            <span th:text="${c.name}"
-                  style="
-                      font-weight:600;
-                      font-size:0.95rem;
-                  ">
-            </span>
-
-                    <span style="
-                font-size:0.75rem;
-                color:#8696a0;
+                width:45px;
+                height:45px;
+                border-radius:50%;
+                background:#00a884;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                font-weight:bold;
+                color:#111b21;
+                flex-shrink:0;
             ">
-                22:41
-            </span>
-
-                </div>
-
-
-                <div style="
-            font-size:0.85rem;
-            color:#8696a0;
-            white-space:nowrap;
-            overflow:hidden;
-            text-overflow:ellipsis;
-        ">
-                    Last message
-                </div>
-
+                <th:block th:each="u : ${c.users}"
+                          th:if="${u.id != currentUser.id}">
+                    <span th:text="${u.firstName != null and !u.firstName.isEmpty()
+                        ? u.firstName.substring(0,1).toUpperCase()
+                        : '?'}"></span>
+                </th:block>
             </div>
 
+            <div style="flex:1;min-width:0;">
+                <div style="
+                    display:flex;
+                    justify-content:space-between;
+                    margin-bottom:4px;
+                    gap:8px;
+                ">
+                    <span style="
+                        font-weight:600;
+                        font-size:0.95rem;
+                        overflow:hidden;
+                        text-overflow:ellipsis;
+                        white-space:nowrap;
+                    ">
+                        <th:block th:each="u : ${c.users}"
+                                  th:if="${u.id != currentUser.id}">
+                            <span th:text="${u.firstName != null ? u.firstName : ''}"></span><span
+                                th:text="${u.lastName != null ? ' ' + u.lastName : ''}"></span>
+                        </th:block>
+                    </span>
+
+                    <span th:each="u : ${c.users}"
+                          th:if="${u.id != currentUser.id and u.lastSeen != null}"
+                          th:text="${#temporals.format(u.lastSeen.withZoneSameInstant
+                            (T(java.time.ZoneId).of('Europe/Kyiv')), 'dd MMM HH:mm', T(java.util.Locale).ENGLISH)}"
+                          style="font-size:0.75rem;color:#8696a0;flex-shrink:0;">
+                    </span>
+                </div>
+            </div>
         </a>
-
     </div>
-
 
     <div style="
         flex:1;
+        min-width:0;
         display:flex;
         flex-direction:column;
         background:#0b141a;
-        min-width:0;
     ">
-
 
         <div style="
             height:60px;
+            flex-shrink:0;
             background:#202c33;
             display:flex;
             align-items:center;
-            padding:0 20px;
+            padding:0 15px;
             gap:15px;
-            flex-shrink:0;
         ">
-
-
             <button id="mobile-menu-btn"
-                    onclick="toggleChatList()"
+                    type="button"
+                    onclick="toggleChatList()">
+                ☰
+            </button>
+
+            <div style="
+    width:40px;
+    height:40px;
+    flex-shrink:0;
+    border-radius:50%;
+    background:#00a884;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    color:#111b21;
+">
+                N
+            </div>
+
+            <div style="min-width:0; flex:1;">
+                <div style="
+        font-weight:600;
+        font-size:17px;
+        white-space:nowrap;
+        overflow:hidden;
+        text-overflow:ellipsis;
+    ">
+                    Nexor
+                </div>
+            </div>
+
+            <button id="mobile-search-btn"
+                    type="button"
+                    onclick="toggleMobileSearch()"
+                    aria-label="Search"
                     style="
                         display:none;
                         width:40px;
@@ -504,164 +383,116 @@
                         border-radius:8px;
                         background:#2a3942;
                         color:#00a884;
-                        font-size:22px;
+                        font-size:19px;
                         align-items:center;
                         justify-content:center;
                         cursor:pointer;
-                    ">
-                ☰
-            </button>
-
-
+                        padding:0;
+                    ">🔍</button>
         </div>
 
-        <div id="chat-window"
-             style="
-         flex:1;
-         padding:20px;
-         overflow-y:auto;
-         display:flex;
-         flex-direction:column;
-         gap:10px;
-         position:relative;
-         isolation:isolate;
-     ">
+        <div id="mobile-search-row" style="
+            display:none;
+            background:#202c33;
+            padding:8px 12px;
+            border-top:1px solid #222e35;
+            border-bottom:1px solid #222e35;
+            box-sizing:border-box;
+        ">
+            <form th:action="@{/users/search}" method="post" style="
+                display:flex;
+                width:100%;
+                gap:8px;
+                margin:0;
+            ">
+                <input id="mobile-search-input"
+                       type="text"
+                       name="searchTerm"
+                       placeholder="Search"
+                       autocomplete="off"
+                       style="
+                           flex:1;
+                           min-width:0;
+                           height:40px;
+                           background:#2a3942;
+                           border:1px solid #3b4a54;
+                           border-radius:8px;
+                           padding:0 12px;
+                           color:#e9edef;
+                           font-size:15px;
+                           outline:none;
+                           box-sizing:border-box;
+                       ">
 
+                <button type="submit" style="
+                    width:40px;
+                    height:40px;
+                    flex-shrink:0;
+                    background:#00a884;
+                    color:#111b21;
+                    border:none;
+                    border-radius:8px;
+                    cursor:pointer;
+                    font-size:18px;
+                ">🔍</button>
+            </form>
+        </div>
+
+        <div style="
+            flex:1;
+            min-height:0;
+            position:relative;
+            overflow:hidden;
+            background:#0b141a;
+        ">
             <div style="
-    position:absolute;
-    inset:0;
-    overflow:hidden;
-    pointer-events:none;
-    z-index:0;
-">
-
-<span style="position:absolute;top:7%;left:12%;color:#8696a0;opacity:0.18;font-size:30px;white-space:nowrap;">
-    ꒰ ˶• ༝ •˶꒱
-</span>
-
-                <span style="position:absolute;top:15%;left:43%;color:#8696a0;opacity:0.18;font-size:25px;white-space:nowrap;">
-    ⎛⎝( ` ᢍ ´ )⎠⎞ᵐᵘʰᵃʰᵃ
-</span>
-
-                <span style="position:absolute;top:8%;left:76%;color:#8696a0;opacity:0.18;font-size:28px;white-space:nowrap;">
-    (๑ↀᆺↀ๑)
-</span>
-
-
-                <span style="position:absolute;top:22%;left:68%;color:#8696a0;opacity:0.18;font-size:25px;white-space:nowrap;">
-    ✧･ﾟ: *✧･ﾟ:*
-</span>
-
-                <span style="position:absolute;top:29%;left:20%;color:#8696a0;opacity:0.18;font-size:26px;white-space:nowrap;">
-    ୧⍤⃝💐
-</span>
-
-                <span style="position:absolute;top:32%;left:78%;color:#8696a0;opacity:0.18;font-size:22px;white-space:nowrap;">
-    ˗ˏˋ ꒰ ✉︎ ꒱ ˎˊ˗
-</span>
-
-
-                <span style="position:absolute;top:40%;left:43%;color:#8696a0;opacity:0.18;font-size:24px;white-space:nowrap;">
-    ｡ﾟ•┈୨♡୧┈•ﾟ｡
-</span>
-
-                <span style="position:absolute;top:48%;left:70%;color:#8696a0;opacity:0.18;font-size:23px;white-space:nowrap;">
-    ♥️⃢🥰⃢♥️⃢♥️⃢𓍯
-</span>
-
-                <span style="position:absolute;top:50%;left:10%;color:#8696a0;opacity:0.18;font-size:24px;white-space:nowrap;">
-    ִֶָ. ..𓂃 ࣪ ִֶָ🪽་༘࿐
-</span>
-
-
-                <span style="position:absolute;top:61%;left:31%;color:#8696a0;opacity:0.18;font-size:23px;white-space:nowrap;">
-    ✩♬ ₊.🎧⋆☾⋆⁺₊✧
-</span>
-
-                <span style="position:absolute;top:68%;left:76%;color:#8696a0;opacity:0.18;font-size:17px;white-space:nowrap;">
-    𓂃˖˳·˖ ִֶָ ⋆🌷͙⋆ ִֶָ˖·˳˖𓂃 ִֶָ
-</span>
-
-
-                <span style="position:absolute;top:72%;left:50%;color:#8696a0;opacity:0.18;font-size:23px;white-space:nowrap;">
-    ⋆｡𖦹°⭒˚｡⋆⋆｡𖦹°⭒˚｡⋆
-</span>
-
-                <span style="position:absolute;top:76%;left:14%;color:#8696a0;opacity:0.18;font-size:21px;white-space:nowrap;">
-    ִֶָ𓂃 ࣪ ִֶָ🦢་༘࿐
-</span>
-
-                <span style="position:absolute;top:84%;left:38%;color:#8696a0;opacity:0.18;font-size:18px;white-space:nowrap;">
-    ⊹₊˚‧︵‿₊୨ᰔ୧₊‿︵‧˚₊⊹
-</span>
-
-
-                <span style="position:absolute;top:88%;left:72%;color:#8696a0;opacity:0.18;font-size:19px;white-space:nowrap;">
-    ༘⋆♡⸝⸝💌⊹。°˖➴
-</span>
-
-                <span style="position:absolute;top:91%;left:8%;color:#8696a0;opacity:0.18;font-size:18px;white-space:nowrap;">
-    ⊹ ࣪ ﹏𓊝﹏𓂁﹏⊹ ࣪ ˖
-</span>
-
-
-
+                position:absolute;
+                inset:0;
+                overflow:hidden;
+                pointer-events:none;
+                z-index:0;
+            ">
+                <span style="position:absolute;top:7%;left:12%;color:#8696a0;opacity:0.18;font-size:30px;white-space:nowrap;">꒰ ˶• ༝ •˶꒱</span>
+                <span style="position:absolute;top:15%;left:43%;color:#8696a0;opacity:0.18;font-size:25px;white-space:nowrap;">⎛⎝( ` ᢍ ´ )⎠⎞ᵐᵘʰᵃʰᵃ</span>
+                <span style="position:absolute;top:8%;left:76%;color:#8696a0;opacity:0.18;font-size:28px;white-space:nowrap;">(๑ↀᆺↀ๑)</span>
+                <span style="position:absolute;top:22%;left:68%;color:#8696a0;opacity:0.18;font-size:25px;white-space:nowrap;">✧･ﾟ: *✧･ﾟ:*</span>
+                <span style="position:absolute;top:29%;left:20%;color:#8696a0;opacity:0.18;font-size:26px;white-space:nowrap;">୧⍤⃝💐</span>
+                <span style="position:absolute;top:32%;left:78%;color:#8696a0;opacity:0.18;font-size:22px;white-space:nowrap;">˗ˏˋ ꒰ ✉︎ ꒱ ˎˊ˗</span>
+                <span style="position:absolute;top:40%;left:43%;color:#8696a0;opacity:0.18;font-size:24px;white-space:nowrap;">｡ﾟ•┈୨♡୧┈•ﾟ｡</span>
+                <span style="position:absolute;top:48%;left:70%;color:#8696a0;opacity:0.18;font-size:23px;white-space:nowrap;">♥️⃢🥰⃢♥️⃢♥️⃢𓍯</span>
+                <span style="position:absolute;top:50%;left:10%;color:#8696a0;opacity:0.18;font-size:24px;white-space:nowrap;">ִֶָ. ..𓂃 ࣪ ִֶָ🪽་༘࿐</span>
+                <span style="position:absolute;top:61%;left:31%;color:#8696a0;opacity:0.18;font-size:23px;white-space:nowrap;">✩♬ ₊.🎧⋆☾⋆⁺₊✧</span>
+                <span style="position:absolute;top:68%;left:76%;color:#8696a0;opacity:0.18;font-size:17px;white-space:nowrap;">𓂃˖˳·˖ ִֶָ ⋆🌷͙⋆ ִֶָ˖·˳˖𓂃 ִֶָ</span>
+                <span style="position:absolute;top:72%;left:50%;color:#8696a0;opacity:0.18;font-size:23px;white-space:nowrap;">⋆｡𖦹°⭒˚｡⋆⋆｡𖦹°⭒˚｡⋆</span>
+                <span style="position:absolute;top:76%;left:14%;color:#8696a0;opacity:0.18;font-size:21px;white-space:nowrap;">ִֶָ𓂃 ࣪ ִֶָ🦢་༘࿐</span>
+                <span style="position:absolute;top:84%;left:38%;color:#8696a0;opacity:0.18;font-size:18px;white-space:nowrap;">⊹₊˚‧︵‿₊୨ᰔ୧₊‿︵‧˚₊⊹</span>
+                <span style="position:absolute;top:88%;left:72%;color:#8696a0;opacity:0.18;font-size:19px;white-space:nowrap;">༘⋆♡⸝⸝💌⊹。°˖➴</span>
+                <span style="position:absolute;top:91%;left:8%;color:#8696a0;opacity:0.18;font-size:18px;white-space:nowrap;">⊹ ࣪ ﹏𓊝﹏𓂁﹏⊹ ࣪ ˖</span>
             </div>
 
-
-            <!--            <div style="-->
-            <!--                max-width:65%;-->
-            <!--                padding:8px 12px;-->
-            <!--                border-radius:8px;-->
-            <!--                border-top-left-radius:0;-->
-            <!--                font-size:0.95rem;-->
-            <!--                line-height:1.4;-->
-            <!--                background:#202c33;-->
-            <!--                align-self:flex-start;-->
-            <!--            ">-->
-
-
-            <!--                Welcome to the Nexor homepage!-->
-
-            <!--                <span style="-->
-            <!--                    font-size:0.7rem;-->
-            <!--                    color:#8696a0;-->
-            <!--                    text-align:right;-->
-            <!--                    margin-top:4px;-->
-            <!--                    display:block;-->
-            <!--                ">-->
-            <!--                    22:38-->
-            <!--                </span>-->
-
-            <!--            </div>-->
-
-            <!--            <div style="-->
-            <!--                max-width:65%;-->
-            <!--                padding:8px 12px;-->
-            <!--                border-radius:8px;-->
-            <!--                border-top-right-radius:0;-->
-            <!--                font-size:0.95rem;-->
-            <!--                line-height:1.4;-->
-            <!--                background:#005c4b;-->
-            <!--                align-self:flex-end;-->
-            <!--            ">-->
-
-            <!--                ⎛⎝( ` ᢍ ´ )⎠⎞ᵐᵘʰᵃʰᵃ-->
-
-            <!--                <span style="-->
-            <!--                    font-size:0.7rem;-->
-            <!--                    color:#8696a0;-->
-            <!--                    text-align:right;-->
-            <!--                    margin-top:4px;-->
-            <!--                    display:block;-->
-            <!--                ">-->
-            <!--                    22:40-->
-            <!--                </span>-->
-
-            <!--            </div>-->
-
+            <div style="
+                position:relative;
+                z-index:1;
+                width:100%;
+                height:100%;
+                box-sizing:border-box;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                flex-direction:column;
+                gap:10px;
+                padding:20px;
+                text-align:center;
+            ">
+                <div style="font-size:48px;">💬</div>
+                <h2 style="margin:0;font-size:24px;font-weight:600;">
+                    Welcome to Nexor
+                </h2>
+                <p style="margin:0;color:#8696a0;font-size:14px;line-height:1.5;">
+                    Select a chat or search for a user to start a conversation
+                </p>
+            </div>
         </div>
-
 
         <div id="message-composer" style="
             min-height:60px;
@@ -672,58 +503,48 @@
             gap:10px;
             flex-shrink:0;
         ">
-
-            <div style="
-                display:flex;
-                gap:8px;
-            ">
-
-                <button style="
+            <div style="display:flex;gap:8px;">
+                <button type="button" style="
                     background:#2a3942;
                     border:none;
                     color:#aebac1;
                     font-size:0.85rem;
                     font-weight:bold;
-                    cursor:pointer;
+                    cursor:default;
                     padding:6px 10px;
                     border-radius:15px;
-                ">
-                    🏞️
-                </button>
+                ">🏞️</button>
 
-                <button style="
+                <button type="button" style="
                     background:#2a3942;
                     border:none;
                     color:#aebac1;
                     font-size:0.85rem;
                     font-weight:bold;
-                    cursor:pointer;
+                    cursor:default;
                     padding:6px 10px;
                     border-radius:15px;
-                ">
-                    GIF
-                </button>
+                ">GIF</button>
 
-                <button style="
+                <button type="button" style="
                     background:#2a3942;
                     border:none;
                     color:#00a884;
                     font-size:0.85rem;
                     font-weight:bold;
-                    cursor:pointer;
+                    cursor:default;
                     padding:6px 10px;
                     border-radius:15px;
-                ">
-                    🎙️
-                </button>
-
+                ">🎙️</button>
             </div>
 
             <input id="message-input"
                    type="text"
                    placeholder="Write a message..."
+                   disabled
                    style="
                        flex:1;
+                       min-width:0;
                        background:#2a3942;
                        border:1px solid #3b4a54;
                        border-radius:8px;
@@ -732,132 +553,70 @@
                        font-size:0.95rem;
                        outline:none;
                        box-sizing:border-box;
+                       opacity:0.8;
                    ">
 
             <button id="send-btn"
+                    type="button"
+                    disabled
                     style="
                         background:#00a884;
                         color:#111b21;
                         border:none;
                         width:40px;
                         height:40px;
+                        flex-shrink:0;
                         border-radius:50%;
                         font-weight:bold;
-                        cursor:pointer;
+                        cursor:default;
                         display:flex;
                         align-items:center;
                         justify-content:center;
-                        flex-shrink:0;
-                    ">
-                ➔
-            </button>
-
+                        opacity:0.7;
+                    ">➜</button>
         </div>
-
     </div>
-
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.1.1/bundles/stomp.umd.min.js"></script>
-
 <script>
-
-    const client = new StompJs.Client({
-        brokerURL: 'ws://localhost:8080/ws'
-    });
-
-    const id = 1;
-
-    const chatWindow = document.getElementById('chat-window');
-    const messageInput = document.getElementById('message-input');
-    const sendButton = document.getElementById('send-btn');
-
     function toggleChatList() {
         const chatList = document.getElementById('chat-list');
-        chatList.classList.toggle('mobile-open');
+
+        if (chatList) {
+            chatList.classList.toggle('mobile-open');
+        }
     }
 
-    client.onConnect = function () {
+    function toggleMobileSearch() {
+        const searchRow = document.getElementById('mobile-search-row');
+        const searchInput = document.getElementById('mobile-search-input');
 
-        console.log("WebSocket connected");
-
-        client.subscribe('/topic/chat/' + id, function (message) {
-
-            const data = JSON.parse(message.body);
-
-            addMessage(
-                data.senderName,
-                data.text,
-                data.createdAt
-            );
-        });
-
-    };
-
-    client.activate();
-
-    sendButton.addEventListener('click', sendMessage);
-
-    messageInput.addEventListener('keydown', function (event) {
-
-        if (event.key === 'Enter') {
-            sendMessage();
-        }
-
-    });
-
-    function sendMessage() {
-
-        const text = messageInput.value.trim();
-
-        if (text === '') {
+        if (!searchRow) {
             return;
         }
 
-        client.publish({
-            destination: '/app/chat/' + id,
-            body: JSON.stringify({
-                text: text
-            })
-        });
-
-        messageInput.value = '';
-    }
-
-    function addMessage(sender, text, createdAt) {
-
-        const message = document.createElement('div');
-
-        message.style.maxWidth = '65%';
-        message.style.padding = '8px 12px';
-        message.style.borderRadius = '8px';
-        message.style.background = '#005c4b';
-        message.style.alignSelf = 'flex-end';
-        message.style.color = 'white';
-
-        message.textContent = sender + ': ' + text;
-
-        chatWindow.appendChild(message);
-
-        chatWindow.scrollTop = chatWindow.scrollHeight;
-    }
-
-</script>
-
-
-<script>
-    function toggleIndexSearch() {
-        const searchRow = document.getElementById('mobile-index-search-row');
-        const searchInput = document.getElementById('mobile-index-search-input');
-
         searchRow.classList.toggle('mobile-search-open');
 
-        if (searchRow.classList.contains('mobile-search-open')) {
-            setTimeout(function () {
-                searchInput.focus();
-            }, 50);
+        if (searchRow.classList.contains('mobile-search-open') && searchInput) {
+            searchInput.focus();
         }
     }
+
+    document.addEventListener('click', function (event) {
+        const chatList = document.getElementById('chat-list');
+        const menuButton = document.getElementById('mobile-menu-btn');
+
+        if (!chatList || !menuButton) {
+            return;
+        }
+
+        if (window.innerWidth <= 700 &&
+            chatList.classList.contains('mobile-open') &&
+            !chatList.contains(event.target) &&
+            !menuButton.contains(event.target)) {
+            chatList.classList.remove('mobile-open');
+        }
+    });
 </script>
 
 </body>

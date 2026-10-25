@@ -18,7 +18,6 @@ public class Chat {
     @Column(name = "id")
     private Integer id;
 
-    @NotNull
     @Size(max = 255)
     @Column(name = "name", nullable = false)
     private String name;

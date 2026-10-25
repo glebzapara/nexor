@@ -37,12 +37,8 @@ public class LastSeenFilter extends OncePerRequestFilter {
 
             ZonedDateTime now = ZonedDateTime.now(ZoneId.of("Europe/Kyiv"));
 
-            if (user.getLastSeen() == null ||
-                    user.getLastSeen().isBefore(now.minusMinutes(5))) {
-
-                user.setLastSeen(now);
-                userRepository.save(user);
-            }
+            user.setLastSeen(now);
+            userRepository.save(user);
         }
 
         filterChain.doFilter(request, response);

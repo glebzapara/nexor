@@ -9,9 +9,9 @@
             <![CDATA[
             INSERT INTO users(username, firstname, lastname, email, password, phone_number, role)
             VALUES
-                ('@kaka', 'Dax', 'Ibragid', 'test2@gmail.com',
+                ('@biba', 'Biba', 'Ibragid', 'test2@gmail.com',
                 '$2a$10$LcdQNUErJBlQRzJqAg6equ0oJUiX/jN0Mh/u7r9bmgKS4kS3rj1PC', '+380999999999', 'ROLE_USER'),
-                ('@baka',   'Sagd', 'Dpoap', 'test4@gmail.com',
+                ('@boba', 'Boba', 'Dpoap', 'test4@gmail.com',
                 '$2a$10$LcdQNUErJBlQRzJqAg6equ0oJUiX/jN0Mh/u7r9bmgKS4kS3rj1PC', '+380999999998', 'ROLE_USER');
             ]]>
         </sql>

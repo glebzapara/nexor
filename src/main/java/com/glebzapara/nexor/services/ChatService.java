@@ -24,14 +24,23 @@ public class ChatService {
     }
 
     public Chat createChat(User currentUser, User targetUser) {
-        Chat chat = new Chat();
+        if (currentUser.getId().equals(targetUser.getId())) {
+            throw new IllegalArgumentException(
+                    "You can't create a private chat with yourself"
+            );
+        }
 
-        chat.setName(targetUser.getFirstName() + " " + targetUser.getLastName());
-        chat.setType("PRIVATE");
+        return chatRepository.findPrivateChatBetweenUsers(
+                currentUser.getId(),
+                targetUser.getId()
+        ).orElseGet(() -> {
+            Chat chat = new Chat();
+            chat.setType("PRIVATE");
 
-        chat.getUsers().add(currentUser);
-        chat.getUsers().add(targetUser);
+            chat.getUsers().add(currentUser);
+            chat.getUsers().add(targetUser);
 
-        return chatRepository.save(chat);
+            return chatRepository.save(chat);
+        });
     }
 }

@@ -149,30 +149,6 @@
                 <span th:if="${currentUser != null and currentUser.role == 'ROLE_USER'}"
                       style="display:inline-block;">
 
-                    <a th:href="@{/add}"
-                       style="
-        width: 40px;
-        height: 40px;
-        border-radius: 8px;
-        background: #2a3942;
-        color: #00a884;
-        font-weight: bold;
-        cursor: pointer;
-        margin-top: auto;
-
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-
-        text-decoration: none;
-        box-sizing: border-box;
-        flex-shrink: 0;
-   ">
-                        ➕
-                    </a>
-
-                    &#8202;
-
                     <a th:href="@{/}"
                        style="
         width: 40px;
@@ -305,25 +281,80 @@
 
     <div id="chat-list" style="
         width:320px;
-        flex-shrink:0;
         background:#111b21;
         display:flex;
         flex-direction:column;
         border-right:1px solid #222e35;
+        flex-shrink:0;
     ">
+        <div style="
+    background:#202c33;
+    border-bottom:1px solid #222e35;
+    padding:12px 10px;
+    box-sizing:border-box;
+">
+
+            <form th:action="@{/users/search}" method="post" style="
+        display:flex;
+        align-items:center;
+        gap:8px;
+        margin:0;
+        padding:0;
+    ">
+
+                <input type="text"
+                       name="searchTerm"
+                       placeholder="Search"
+                       style="
+                   flex:1;
+                   min-width:0;
+                   height:40px;
+                   box-sizing:border-box;
+                   background:#2a3942;
+                   border:1px solid #3b4a54;
+                   border-radius:8px;
+                   padding:0 13px;
+                   color:#e9edef;
+                   font-size:0.9rem;
+                   outline:none;
+               ">
+
+                <button type="submit"
+                        style="
+                    width:40px;
+                    height:40px;
+                    flex-shrink:0;
+                    background:#00a884;
+                    color:#111b21;
+                    border:none;
+                    border-radius:8px;
+                    cursor:pointer;
+                    font-size:18px;
+                    font-weight:bold;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                ">
+                    🔍
+                </button>
+
+            </form>
+
+        </div>
 
         <a th:each="c : ${chats}"
            th:href="@{/chats/{id}(id=${c.id})}"
+
            style="
-        display:flex;
-        padding:12px 15px;
-        gap:12px;
-        cursor:pointer;
-        align-items:center;
-        border-bottom:1px solid #222e35;
-        background:#2a3942;
-        text-decoration:none;
-        color:white;
+       display:flex;
+       padding:12px 15px;
+       gap:12px;
+       cursor:pointer;
+       align-items:center;
+       border-bottom:1px solid #222e35;
+       background:#2a3942;
+       text-decoration:none;
+       color:white;
    ">
 
             <div style="
@@ -339,7 +370,7 @@
         flex-shrink:0;
     ">
 
-                <span th:text="${c.name.charAt(0)}"></span>
+                <span th:text="${targetUser.getFirstName().charAt(0)}"></span>
 
             </div>
 
@@ -354,30 +385,19 @@
             margin-bottom:4px;
         ">
 
-                    <span th:text="${c.name}"
+                    <span th:text="${targetUser.getFirstName() + ' ' + targetUser.getLastName()}"
                           style="
                               font-weight:600;
                               font-size:0.95rem;
                           ">
                     </span>
 
-                    <span style="
-                font-size:0.75rem;
-                color:#8696a0;
-            ">
-                        22:41
+                    <span th:if="${targetUser.lastSeen != null}"
+                          th:text="${#temporals.format(targetUser.lastSeen.withZoneSameInstant
+                            (T(java.time.ZoneId).of('Europe/Kyiv')), 'dd MMM HH:mm', T(java.util.Locale).ENGLISH)}"
+                          style="font-size: 0.75rem; color: #8696a0;">
                     </span>
 
-                </div>
-
-                <div style="
-            font-size:0.85rem;
-            color:#8696a0;
-            white-space:nowrap;
-            overflow:hidden;
-            text-overflow:ellipsis;
-        ">
-                    Last message
                 </div>
 
             </div>
@@ -422,7 +442,7 @@
                 font-weight:bold;
                 color:#111b21;
             "
-                 th:text="${currentChat.name.charAt(0)}">
+                 th:text="${targetUser.getFirstName().charAt(0)}">
             </div>
 
             <div style="min-width:0; flex:1;">
@@ -433,15 +453,19 @@
                     overflow:hidden;
                     text-overflow:ellipsis;
                 "
-                     th:text="${currentChat.name}">
+                  th:text="${targetUser.getFirstName() + ' ' + targetUser.getLastName()}">
                 </div>
 
-                <div style="
-                    font-size:12px;
-                    color:#8696a0;
-                ">
-                    Chat
-                </div>
+                <span th:if="${targetUser.isOnline()}"
+                      style="font-size: 12px; color: #00a884;">
+                          Online
+                </span>
+
+                <span th:if="${!targetUser.isOnline() && targetUser.lastSeen != null}"
+                      th:text="${#temporals.format(targetUser.lastSeen.withZoneSameInstant
+                      (T(java.time.ZoneId).of('Europe/Kyiv')), 'dd MMM HH:mm', T(java.util.Locale).ENGLISH)}"
+                      style="font-size: 0.75rem; color: #8696a0;">
+                </span>
             </div>
 
             <button id="mobile-search-btn"

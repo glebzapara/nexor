@@ -161,31 +161,7 @@
 
                 <span th:if="${currentUser != null and currentUser.role == 'ROLE_USER'}"
                       style="display:inline-block;">
-
-                    <a th:href="@{/add}"
-                       style="
-       width: 40px;
-       height: 40px;
-       border-radius: 8px;
-       background: #2a3942;
-       color: #00a884;
-       font-weight: bold;
-       cursor: pointer;
-       margin-top: auto;
-
-       display: inline-flex;
-       align-items: center;
-       justify-content: center;
-
-       text-decoration: none;
-       box-sizing: border-box;
-       flex-shrink: 0;
-   ">
-    ➕
-</a>
-
-                    &#8202;
-
+                    
                     <a th:href="@{/}"
                        style="
        width: 40px;
@@ -475,26 +451,15 @@
                 gap:12px;
             ">
 
-                <form th:if="${currentStudentId == user.id}"
-                      th:action="@{/logout}"
-                      method="post"
-                      style="margin:0;">
-
+                <form th:if="${currentUserId == currentUser.id}"
+                      th:action="@{/logout}" method="post" style="margin: 0;">
                     <button type="submit"
-                            style="
-                                background:#e53935;
-                                color:white;
-                                border:none;
-                                padding:12px 32px;
-                                border-radius:6px;
-                                font-weight:600;
-                                cursor:pointer;
-                                font-size:15px;
-                                width:140px;
-                            ">
+                            style="background:#e53935; color:white;
+                                border:none; padding:12px 32px;
+                                border-radius:6px; font-weight:600;
+                                cursor:pointer; font-size:15px;">
                         Logout
                     </button>
-
                 </form>
 
                 <!--                <a th:if="${isAdmin}"-->

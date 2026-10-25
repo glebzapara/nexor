@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.*;
 
+import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -67,4 +68,12 @@ public class User {
 
     @ManyToMany(mappedBy = "users")
     private List<Chat> chats = new ArrayList<>();
+
+    public boolean isOnline() {
+        return lastSeen != null &&
+                lastSeen.isAfter(
+                        ZonedDateTime.now(ZoneId.of("Europe/Kyiv"))
+                                .minusSeconds(30)
+                );
+    }
 }

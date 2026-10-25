@@ -51,9 +51,11 @@ public class ChatController {
     }
 
     @PostMapping("/register")
-    public void register(@ModelAttribute User user) throws Exception {
+    public String register(@ModelAttribute User user) throws Exception {
         user.setRole("ROLE_USER");
         clientUserService.registerUser(user);
+
+        return "redirect:/login";
     }
 
     @GetMapping("/login")
@@ -62,7 +64,15 @@ public class ChatController {
     }
 
     @GetMapping("/users/{id}/profile")
-    public String getUserProfile(@PathVariable Integer id, Model model) {
+    public String getUserProfile(@PathVariable Integer id, Model model, Authentication authentication) {
+        Object principal = authentication.getPrincipal();
+
+        if (principal instanceof ClientUserDetails clientUserDetails) {
+            User user = clientUserDetails.getUser();
+
+            model.addAttribute("currentUserId", user.getId());
+        }
+
         User user = clientUserService.findById(id);
 
         model.addAttribute("user", user);
@@ -75,11 +85,25 @@ public class ChatController {
         Object principal = authentication.getPrincipal();
 
         if (principal instanceof ClientUserDetails clientUserDetails) {
-            User user = clientUserDetails.getUser();
+            User currentUser = clientUserDetails.getUser();
+            Chat currentChat = chatService.findById(id);
 
-            model.addAttribute("chats", chatService.findChatsByUserId(user.getId()));
-            model.addAttribute("currentUser", user);
-            model.addAttribute("currentChat", chatService.findById(id));
+            model.addAttribute(
+                    "chats",
+                    chatService.findChatsByUserId(currentUser.getId())
+            );
+            model.addAttribute("currentUser", currentUser);
+            model.addAttribute("currentChat", currentChat);
+
+            if (currentChat.getType().equals("PRIVATE")) {
+                User targetUser = currentChat.getUsers()
+                        .stream()
+                        .filter(chatUser -> !chatUser.getId().equals(currentUser.getId()))
+                        .findFirst()
+                        .orElse(null);
+
+                model.addAttribute("targetUser", targetUser);
+            }
         }
 
         model.addAttribute("id", id);
