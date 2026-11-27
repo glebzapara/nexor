@@ -14,6 +14,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.messaging.handler.annotation.DestinationVariable;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.SendTo;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -32,6 +33,7 @@ public class MessageController {
     private final UserRepository userRepository;
 
     private final ChatMessageProducer chatMessageProducer;
+    private final SimpMessagingTemplate messagingTemplate;
 
     @MessageMapping("/chat/{id}")
     public void sendMessage(
@@ -61,7 +63,10 @@ public class MessageController {
                 message.getCreatedAt()
         );
 
-        chatMessageProducer.send(new ChatMessageEvent(id, response));
+        messagingTemplate.convertAndSend(
+                "/topic/chat/" + id,
+                response
+        );
     }
 
     @ResponseBody

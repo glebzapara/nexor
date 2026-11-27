@@ -370,7 +370,9 @@
         flex-shrink:0;
     ">
 
-                <span th:text="${targetUser.getFirstName().charAt(0)}"></span>
+                <span th:each="u : ${c.users}"
+                      th:if="${u.id != currentUser.id}"
+                      th:text="${u.getFirstName().charAt(0)}"></span>
 
             </div>
 
@@ -385,15 +387,18 @@
             margin-bottom:4px;
         ">
 
-                    <span th:text="${targetUser.getFirstName() + ' ' + targetUser.getLastName()}"
+                    <span th:each="u : ${c.users}"
+                          th:if="${u.id != currentUser.id}"
+                          th:text="${u.getFirstName() + ' ' + u.getLastName()}"
                           style="
                               font-weight:600;
                               font-size:0.95rem;
                           ">
                     </span>
 
-                    <span th:if="${targetUser.lastSeen != null}"
-                          th:text="${#temporals.format(targetUser.lastSeen.withZoneSameInstant
+                    <span th:each="u : ${c.users}"
+                          th:if="${u.id != currentUser.id and u.lastSeen != null}"
+                          th:text="${#temporals.format(u.lastSeen.withZoneSameInstant
                             (T(java.time.ZoneId).of('Europe/Kyiv')), 'dd MMM HH:mm', T(java.util.Locale).ENGLISH)}"
                           style="font-size: 0.75rem; color: #8696a0;">
                     </span>
@@ -453,7 +458,7 @@
                     overflow:hidden;
                     text-overflow:ellipsis;
                 "
-                  th:text="${targetUser.getFirstName() + ' ' + targetUser.getLastName()}">
+                     th:text="${targetUser.getFirstName() + ' ' + targetUser.getLastName()}">
                 </div>
 
                 <span th:if="${targetUser.isOnline()}"
@@ -467,28 +472,6 @@
                       style="font-size: 0.75rem; color: #8696a0;">
                 </span>
             </div>
-
-            <button id="mobile-search-btn"
-                    type="button"
-                    onclick="toggleMobileSearch()"
-                    style="
-                        display:none;
-                        width:40px;
-                        height:40px;
-                        flex-shrink:0;
-                        border:none;
-                        border-radius:8px;
-                        background:#2a3942;
-                        color:#00a884;
-                        font-size:19px;
-                        align-items:center;
-                        justify-content:center;
-                        cursor:pointer;
-                        padding:0;
-                    ">
-                🔍
-            </button>
-
         </div>
 
         <div id="mobile-search-row" style="
